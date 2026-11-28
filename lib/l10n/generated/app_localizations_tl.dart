@@ -763,7 +763,7 @@ class AppLocalizationsTl extends AppLocalizations {
   String get appInfo => 'Impormasyon ng app';
 
   @override
-  String get appTitle => 'Flick Player';
+  String get appTitle => 'Flick (usbdac)';
 
   @override
   String get appearance => 'Hitsura';
@@ -3093,7 +3093,7 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get downloadTheLatestApkFromFlick =>
-      'I-download ang pinakabagong APK mula sa flick-player.site';
+      'I-download ang pinakabagong APK mula sa GitHub';
 
   @override
   String get downloadUpdate => 'I-download ang update';
@@ -3702,9 +3702,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get flatResponse => 'Pantay na tugon';
 
   @override
-  String get flick => 'Flick';
-
-  @override
   String get flickCanAttemptToPreferA =>
       'Maaaring subukan ng Flick na unahin ang napiling codec sa itaas, ngunit nakasalalay ang tagumpay sa iyong aparato, headset, at bersiyon ng Android. Gumagamit ng nakatagong system API ang pagpilit sa codec at maaaring hindi gumana sa mga aparatong hindi naka-root.';
 
@@ -3714,7 +3711,7 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get flickChecksFlickPlayerSiteFor =>
-      'Sinusuri ng Flick ang flick-player.site para sa update kapag may koneksiyon ka';
+      'Sinusuri ng Flick ang GitHub para sa update kapag may koneksiyon ka';
 
   @override
   String get flickIsBuiltAndMaintainedBy =>
@@ -3726,9 +3723,6 @@ class AppLocalizationsTl extends AppLocalizations {
   @override
   String get flickNoLongerHasPermissionToEditThisFile =>
       'Wala nang pahintulot ang Flick na i-edit ang file na ito. Alisin at idagdag muli ang folder nito sa Mga pagsasaayos upang payagang baguhin ito, saka subukan muli.';
-
-  @override
-  String get flickPlayer => 'Flick Player';
 
   @override
   String get flickPlayerDoesNotCollectStore =>
@@ -3952,7 +3946,7 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get getTheLatestApkFromFlick =>
-      'Kunin ang pinakabagong APK mula sa flick-player.site';
+      'Kunin ang pinakabagong APK mula sa GitHub';
 
   @override
   String get getYourApiCredentials => 'Kunin ang iyong API credentials';

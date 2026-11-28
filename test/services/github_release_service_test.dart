@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flick/core/constants/app_constants.dart';
 import 'package:flick/services/github_release_service.dart';
 
 Map<String, dynamic> _apk(String name, {int size = 1024, String? url}) {
@@ -106,6 +107,15 @@ void main() {
         _release(tag: '0.23.3'),
         _release(tag: '0.23.2'),
       ], '0.23.3');
+
+      expect(updates.hasUpdates, isFalse);
+    });
+
+    test('the separate-install build skips legacy fork APKs', () {
+      final updates = GitHubReleaseService.selectUpdates([
+        _release(tag: '0.24.7'),
+        _release(tag: '0.24.8'),
+      ], kAppVersion);
 
       expect(updates.hasUpdates, isFalse);
     });

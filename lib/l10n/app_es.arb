@@ -797,7 +797,7 @@
   "@appInfo": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:598"
   },
-  "appTitle": "Flick Player",
+  "appTitle": "Flick (usbdac)",
   "@appTitle": {
     "description": "Application name. Used by MaterialApp.onGenerateTitle and shown in the Android task switcher."
   },
@@ -3700,7 +3700,7 @@
       }
     }
   },
-  "downloadTheLatestApkFromFlick": "Descarga el APK más reciente desde flick-player.site",
+  "downloadTheLatestApkFromFlick": "Descarga el APK más reciente desde GitHub",
   "@downloadTheLatestApkFromFlick": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:145"
   },
@@ -4536,10 +4536,6 @@
   "@flatResponse": {
     "description": "lib/features/settings/screens/equalizer_screen.dart:1748"
   },
-  "flick": "Flick",
-  "@flick": {
-    "description": "lib/features/settings/screens/app_info_settings_screen.dart:547"
-  },
   "flickCanAttemptToPreferA": "Flick puede intentar dar prioridad al códec seleccionado arriba, pero el resultado depende del dispositivo, los audífonos y la versión de Android. Para forzar el códec se usa una API oculta del sistema y puede que no funcione en dispositivos sin root.",
   "@flickCanAttemptToPreferA": {
     "description": "lib/features/settings/screens/bluetooth_settings_screen.dart:604"
@@ -4548,7 +4544,7 @@
   "@flickCanReceivePlaybackHandoffsFrom": {
     "description": "lib/features/settings/screens/privacy_policy_screen.dart:71"
   },
-  "flickChecksFlickPlayerSiteFor": "Flick busca actualizaciones en flick-player.site cuando tienes conexión a internet",
+  "flickChecksFlickPlayerSiteFor": "Flick busca actualizaciones en GitHub cuando tienes conexión a internet",
   "@flickChecksFlickPlayerSiteFor": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:176"
   },
@@ -4563,10 +4559,6 @@
   "flickNoLongerHasPermissionToEditThisFile": "Flick ya no tiene permiso para editar este archivo. Vuelve a agregar su carpeta en Ajustes para conceder acceso de edición e inténtalo de nuevo.",
   "@flickNoLongerHasPermissionToEditThisFile": {
     "description": "lib/services/metadata_editor_service.dart: user-visible service error"
-  },
-  "flickPlayer": "Flick Player",
-  "@flickPlayer": {
-    "description": "lib/features/settings/screens/app_info_settings_screen.dart:444"
   },
   "flickPlayerDoesNotCollectStore": "Flick Player no recopila, almacena ni transmite datos personales. No reúne información personal, estadísticas de uso, informes de fallos ni identificadores publicitarios. No comparte datos con terceros.",
   "@flickPlayerDoesNotCollectStore": {
@@ -4861,7 +4853,7 @@
   "@getStarted": {
     "description": "lib/features/onboarding/screens/onboarding_screen.dart:269"
   },
-  "getTheLatestApkFromFlick": "Descarga el APK más reciente desde flick-player.site",
+  "getTheLatestApkFromFlick": "Descarga el APK más reciente desde GitHub",
   "@getTheLatestApkFromFlick": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:639"
   },

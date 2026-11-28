@@ -1,8 +1,10 @@
+const String kAndroidApplicationId = 'io.github.johnneerdael.flick.usbdac';
+
 /// Current marketing version of the app (matches the `version` field in
 /// `pubspec.yaml`). Bump in lockstep with each release.
-const String kAppVersion = '0.23.3-beta.5';
-const String kAppBuild = '34';
-/// Human-friendly version label, e.g. `0.23.3-beta.5 (build 34)`.
+const String kAppVersion = '0.24.8';
+const String kAppBuild = '43';
+/// Human-friendly version label, e.g. `0.24.8 (build 43)`.
 const String kAppVersionLabel = '$kAppVersion (build $kAppBuild)';
 
 /// App-wide constants for Flick Player.

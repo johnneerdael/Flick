@@ -754,7 +754,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appInfo => 'App Info';
 
   @override
-  String get appTitle => 'Flick Player';
+  String get appTitle => 'Flick (usbdac)';
 
   @override
   String get appearance => 'Appearance';
@@ -3059,7 +3059,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get downloadTheLatestApkFromFlick =>
-      'Download the latest APK from flick-player.site';
+      'Download the latest APK from GitHub';
 
   @override
   String get downloadUpdate => 'Download Update';
@@ -3655,9 +3655,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get flatResponse => 'Flat response';
 
   @override
-  String get flick => 'Flick';
-
-  @override
   String get flickCanAttemptToPreferA =>
       'Flick can attempt to prefer a specific codec above, but success depends on your device, headset, and Android version. Codec forcing uses a hidden system API and may not work on non-rooted devices.';
 
@@ -3667,7 +3664,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get flickChecksFlickPlayerSiteFor =>
-      'Flick checks flick-player.site for updates whenever you are online';
+      'Flick checks GitHub for updates whenever you are online';
 
   @override
   String get flickIsBuiltAndMaintainedBy =>
@@ -3679,9 +3676,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get flickNoLongerHasPermissionToEditThisFile =>
       'Flick no longer has permission to edit this file. Re-add its folder in Settings to grant edit access, then try again.';
-
-  @override
-  String get flickPlayer => 'Flick Player';
 
   @override
   String get flickPlayerDoesNotCollectStore =>
@@ -3904,8 +3898,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get getStarted => 'Get Started';
 
   @override
-  String get getTheLatestApkFromFlick =>
-      'Get the latest APK from flick-player.site';
+  String get getTheLatestApkFromFlick => 'Get the latest APK from GitHub';
 
   @override
   String get getYourApiCredentials => 'Get your API credentials';

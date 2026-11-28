@@ -41,10 +41,9 @@ class _AppInfoSettingsScreenState extends ConsumerState<AppInfoSettingsScreen>
   // Follow GitHub's "latest release" instead of a pinned tag so the patch
   // notes stay current without a code change on every release.
   static final Uri _releaseNotesApiUri = Uri.parse(
-    'https://api.github.com/repos/moss-apps/Flick/releases/latest',
+    GitHubReleaseService.latestReleaseApiUri,
   );
-  static const String _releaseNotesUrl =
-      'https://github.com/moss-apps/Flick/releases/latest';
+  static const String _releaseNotesUrl = GitHubReleaseService.latestReleaseUrl;
 
   late final AnimationController _donationPulseController;
   late final Animation<double> _donationPulseAnimation;
@@ -487,7 +486,7 @@ class _AppInfoSettingsScreenState extends ConsumerState<AppInfoSettingsScreen>
           ),
           const SizedBox(height: AppConstants.spacingMd),
           Text(
-            l10n.flickPlayer,
+            l10n.appTitle,
             style: TextStyle(
               fontFamily: 'GoogleSansFlex',
               fontSize: 24,
@@ -588,7 +587,7 @@ class _AppInfoSettingsScreenState extends ConsumerState<AppInfoSettingsScreen>
           final page = Theme(
             data: Theme.of(context).copyWith(platform: TargetPlatform.iOS),
             child: LicensePage(
-              applicationName: l10n.flick,
+              applicationName: l10n.appTitle,
               applicationVersion: kAppVersion,
               applicationIcon: Padding(
                 padding: const EdgeInsets.all(AppConstants.spacingSm),

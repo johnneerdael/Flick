@@ -765,7 +765,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appInfo => 'Información de la app';
 
   @override
-  String get appTitle => 'Flick Player';
+  String get appTitle => 'Flick (usbdac)';
 
   @override
   String get appearance => 'Apariencia';
@@ -3096,7 +3096,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get downloadTheLatestApkFromFlick =>
-      'Descarga el APK más reciente desde flick-player.site';
+      'Descarga el APK más reciente desde GitHub';
 
   @override
   String get downloadUpdate => 'Descargar actualización';
@@ -3709,9 +3709,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get flatResponse => 'Respuesta plana';
 
   @override
-  String get flick => 'Flick';
-
-  @override
   String get flickCanAttemptToPreferA =>
       'Flick puede intentar dar prioridad al códec seleccionado arriba, pero el resultado depende del dispositivo, los audífonos y la versión de Android. Para forzar el códec se usa una API oculta del sistema y puede que no funcione en dispositivos sin root.';
 
@@ -3721,7 +3718,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get flickChecksFlickPlayerSiteFor =>
-      'Flick busca actualizaciones en flick-player.site cuando tienes conexión a internet';
+      'Flick busca actualizaciones en GitHub cuando tienes conexión a internet';
 
   @override
   String get flickIsBuiltAndMaintainedBy =>
@@ -3733,9 +3730,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get flickNoLongerHasPermissionToEditThisFile =>
       'Flick ya no tiene permiso para editar este archivo. Vuelve a agregar su carpeta en Ajustes para conceder acceso de edición e inténtalo de nuevo.';
-
-  @override
-  String get flickPlayer => 'Flick Player';
 
   @override
   String get flickPlayerDoesNotCollectStore =>
@@ -3958,7 +3952,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get getTheLatestApkFromFlick =>
-      'Descarga el APK más reciente desde flick-player.site';
+      'Descarga el APK más reciente desde GitHub';
 
   @override
   String get getYourApiCredentials => 'Obtener credenciales de API';

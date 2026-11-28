@@ -1354,7 +1354,7 @@ abstract class AppLocalizations {
   /// Application name. Used by MaterialApp.onGenerateTitle and shown in the Android task switcher.
   ///
   /// In en, this message translates to:
-  /// **'Flick Player'**
+  /// **'Flick (usbdac)'**
   String get appTitle;
 
   /// lib/features/settings/screens/bottom_bar_settings_screen.dart:253
@@ -5278,7 +5278,7 @@ abstract class AppLocalizations {
   /// lib/features/settings/screens/app_info_settings_screen.dart:145
   ///
   /// In en, this message translates to:
-  /// **'Download the latest APK from flick-player.site'**
+  /// **'Download the latest APK from GitHub'**
   String get downloadTheLatestApkFromFlick;
 
   /// lib/features/settings/screens/app_info_settings_screen.dart:638
@@ -6253,12 +6253,6 @@ abstract class AppLocalizations {
   /// **'Flat response'**
   String get flatResponse;
 
-  /// lib/features/settings/screens/app_info_settings_screen.dart:547
-  ///
-  /// In en, this message translates to:
-  /// **'Flick'**
-  String get flick;
-
   /// lib/features/settings/screens/bluetooth_settings_screen.dart:604
   ///
   /// In en, this message translates to:
@@ -6274,7 +6268,7 @@ abstract class AppLocalizations {
   /// lib/features/settings/screens/app_info_settings_screen.dart:176
   ///
   /// In en, this message translates to:
-  /// **'Flick checks flick-player.site for updates whenever you are online'**
+  /// **'Flick checks GitHub for updates whenever you are online'**
   String get flickChecksFlickPlayerSiteFor;
 
   /// lib/features/settings/screens/support_flick_screen.dart:138
@@ -6294,12 +6288,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flick no longer has permission to edit this file. Re-add its folder in Settings to grant edit access, then try again.'**
   String get flickNoLongerHasPermissionToEditThisFile;
-
-  /// lib/features/settings/screens/app_info_settings_screen.dart:444
-  ///
-  /// In en, this message translates to:
-  /// **'Flick Player'**
-  String get flickPlayer;
 
   /// lib/features/settings/screens/privacy_policy_screen.dart:36
   ///
@@ -6682,7 +6670,7 @@ abstract class AppLocalizations {
   /// lib/features/settings/screens/app_info_settings_screen.dart:639
   ///
   /// In en, this message translates to:
-  /// **'Get the latest APK from flick-player.site'**
+  /// **'Get the latest APK from GitHub'**
   String get getTheLatestApkFromFlick;
 
   /// lib/features/settings/widgets/lastfm_settings_tile.dart:404

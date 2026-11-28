@@ -1,14 +1,9 @@
-# Flick
+# Flick (usbdac)
 
 <p align="center">
   <img src="docs/app_screenshots/flick_banner.png" alt="Flick Banner" width="100%">
 </p>
 
-<p align="center">
-  <a href="https://play.google.com/store/apps/details?id=com.mossapps.flick">
-    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80">
-  </a>
-</p>
 <p align="center">
   <a href="https://trendshift.io/repositories/64676?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-64676" target="_blank" rel="noopener noreferrer">
     <img src="https://trendshift.io/api/badge/trendshift/repositories/64676/daily?language=Dart" alt="moss-apps%2FFlick | Trendshift" width="250" height="55">
@@ -19,7 +14,7 @@
 
 An Android music player with a Rust audio engine. Bit-perfect PCM and native DSD to USB DACs, hi-res on DAPs, plus a full DSP chain.
 
-Builds at [GitHub Releases](https://github.com/moss-apps/flick) or the [Play Store](https://play.google.com/store/apps/details?id=com.mossapps.flick).
+This fork uses the usbdac library and installs alongside the [original Flick](https://github.com/moss-apps/Flick). Fork builds are available from [GitHub Releases](https://github.com/johnneerdael/Flick/releases).
 
 ## What it does
 

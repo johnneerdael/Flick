@@ -254,7 +254,7 @@ class _MenuScreenState extends ConsumerState<MenuScreen>
       );
       if (!launched) {
         launched = await launchUrl(
-          Uri.parse(UpdateCheckNotifier.flickWebsiteDownloadUrl),
+          Uri.parse(UpdateCheckNotifier.flickReleasesUrl),
           mode: LaunchMode.externalApplication,
         );
       }

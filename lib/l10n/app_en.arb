@@ -797,7 +797,7 @@
   "@appInfo": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:598"
   },
-  "appTitle": "Flick Player",
+  "appTitle": "Flick (usbdac)",
   "@appTitle": {
     "description": "Application name. Used by MaterialApp.onGenerateTitle and shown in the Android task switcher."
   },
@@ -3700,7 +3700,7 @@
       }
     }
   },
-  "downloadTheLatestApkFromFlick": "Download the latest APK from flick-player.site",
+  "downloadTheLatestApkFromFlick": "Download the latest APK from GitHub",
   "@downloadTheLatestApkFromFlick": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:145"
   },
@@ -4536,10 +4536,6 @@
   "@flatResponse": {
     "description": "lib/features/settings/screens/equalizer_screen.dart:1748"
   },
-  "flick": "Flick",
-  "@flick": {
-    "description": "lib/features/settings/screens/app_info_settings_screen.dart:547"
-  },
   "flickCanAttemptToPreferA": "Flick can attempt to prefer a specific codec above, but success depends on your device, headset, and Android version. Codec forcing uses a hidden system API and may not work on non-rooted devices.",
   "@flickCanAttemptToPreferA": {
     "description": "lib/features/settings/screens/bluetooth_settings_screen.dart:604"
@@ -4548,7 +4544,7 @@
   "@flickCanReceivePlaybackHandoffsFrom": {
     "description": "lib/features/settings/screens/privacy_policy_screen.dart:71"
   },
-  "flickChecksFlickPlayerSiteFor": "Flick checks flick-player.site for updates whenever you are online",
+  "flickChecksFlickPlayerSiteFor": "Flick checks GitHub for updates whenever you are online",
   "@flickChecksFlickPlayerSiteFor": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:176"
   },
@@ -4563,10 +4559,6 @@
   "flickNoLongerHasPermissionToEditThisFile": "Flick no longer has permission to edit this file. Re-add its folder in Settings to grant edit access, then try again.",
   "@flickNoLongerHasPermissionToEditThisFile": {
     "description": "lib/services/metadata_editor_service.dart: user-visible service error"
-  },
-  "flickPlayer": "Flick Player",
-  "@flickPlayer": {
-    "description": "lib/features/settings/screens/app_info_settings_screen.dart:444"
   },
   "flickPlayerDoesNotCollectStore": "Flick Player does not collect, store, or transmit any personal data. No personal information, usage analytics, crash reports, or advertising identifiers are gathered. No data is shared with third parties.",
   "@flickPlayerDoesNotCollectStore": {
@@ -4861,7 +4853,7 @@
   "@getStarted": {
     "description": "lib/features/onboarding/screens/onboarding_screen.dart:269"
   },
-  "getTheLatestApkFromFlick": "Get the latest APK from flick-player.site",
+  "getTheLatestApkFromFlick": "Get the latest APK from GitHub",
   "@getTheLatestApkFromFlick": {
     "description": "lib/features/settings/screens/app_info_settings_screen.dart:639"
   },

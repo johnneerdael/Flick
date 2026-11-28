@@ -1,17 +1,19 @@
-# Releasing Flick
+# Releasing Flick (usbdac)
 
-Two distribution channels, two flavors. Both use the same `applicationId`
-(`com.mossapps.flick`), so they are install-compatible; only the manifest
-differs.
+The `full` and `play` flavors share the Android application ID
+`io.github.johnneerdael.flick.usbdac` and the launcher label **Flick (usbdac)**.
+Android installs them separately from the original Flick
+(`com.mossapps.flick`) and the older fork builds that used that ID. Each
+installation keeps its own library, settings and storage permissions.
 
-## Google Play
+## Scoped-storage bundle
 
 ```bash
 flutter build appbundle --flavor play --release
 ```
 
 - Output: `build/app/outputs/bundle/playRelease/app-play-release.aab`
-- Upload the bundle and bump the version code (current: `0.23.3-beta.5+34`).
+- A Play listing for this bundle would use the fork's application ID.
 - The `play` flavor does **not** declare `MANAGE_EXTERNAL_STORAGE`. The
   All Files Access declaration no longer applies to this build — **do not
   resubmit it**. It was rejected twice (see
@@ -30,7 +32,7 @@ flutter build apk --flavor full --release
 - The `full` flavor declares `MANAGE_EXTERNAL_STORAGE` and keeps the Rust
   direct-walk scanner for complete DSD/WavPack coverage
   (`android/app/src/full/AndroidManifest.xml`).
-- Attach the APK to the GitHub release. The in-app update checker only
+- Attach the APK to the fork's GitHub release. The in-app update checker only
   offers a release that has an `.apk` asset attached; releases without
   one are ignored. Upload the `full` APK before publishing.
 - Mark testing builds as a **pre-release** (GitHub flag and/or a

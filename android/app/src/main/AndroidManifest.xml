@@ -30,7 +30,7 @@
     <!-- Bluetooth: connected-device / codec awareness (runtime-granted on Android 12+) -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <application
-        android:label="Flick"
+        android:label="Flick (usbdac)"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon"
         android:requestLegacyExternalStorage="true"

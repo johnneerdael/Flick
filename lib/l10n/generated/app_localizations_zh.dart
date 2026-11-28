@@ -703,7 +703,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appInfo => '应用信息';
 
   @override
-  String get appTitle => 'Flick 音乐播放器';
+  String get appTitle => 'Flick (usbdac) 音乐播放器';
 
   @override
   String get appearance => '外观';
@@ -2837,7 +2837,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get downloadTheLatestApkFromFlick => '从 flick-player.site 下载最新的 APK';
+  String get downloadTheLatestApkFromFlick => '从 GitHub 下载最新的 APK';
 
   @override
   String get downloadUpdate => '下载更新';
@@ -3400,9 +3400,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get flatResponse => '平直响应';
 
   @override
-  String get flick => 'Flick';
-
-  @override
   String get flickCanAttemptToPreferA =>
       'Flick 可以尝试优先使用上方的指定编解码器，但能否成功取决于你的设备、耳机与 Android 版本。强制指定编解码器使用隐藏的系统 API，在未 root 的设备上可能无效。';
 
@@ -3411,8 +3408,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Flick 可以接收来自 Locker（另一款 Moss 应用）的播放接力。播放意图仅包含歌曲文件路径/元数据。不交换任何个人数据。该集成完全在本地进行。';
 
   @override
-  String get flickChecksFlickPlayerSiteFor =>
-      '联网时 Flick 会检查 flick-player.site 的更新';
+  String get flickChecksFlickPlayerSiteFor => '联网时 Flick 会检查 GitHub 的更新';
 
   @override
   String get flickIsBuiltAndMaintainedBy =>
@@ -3424,9 +3420,6 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get flickNoLongerHasPermissionToEditThisFile =>
       'Flick 已没有编辑此文件的权限。请在设置中移除并重新添加该文件夹以授予编辑权限，然后重试。';
-
-  @override
-  String get flickPlayer => 'Flick 音乐播放器';
 
   @override
   String get flickPlayerDoesNotCollectStore =>
@@ -3636,7 +3629,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get getStarted => '开始使用';
 
   @override
-  String get getTheLatestApkFromFlick => '从 flick-player.site 获取最新 APK';
+  String get getTheLatestApkFromFlick => '从 GitHub 获取最新 APK';
 
   @override
   String get getYourApiCredentials => '获取你的 API 凭据';

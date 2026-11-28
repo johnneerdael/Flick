@@ -125,10 +125,13 @@ class LatestReleaseUpdates {
 }
 
 class GitHubReleaseService {
-  static const String releasesUri =
-      'https://api.github.com/repos/moss-apps/Flick/releases?per_page=100';
-  static const String _releaseTagUrl =
-      'https://github.com/moss-apps/Flick/releases/tag';
+  static const String _repository = 'johnneerdael/Flick';
+  static const String _releasesApi =
+      'https://api.github.com/repos/$_repository/releases';
+  static const String releasesUri = '$_releasesApi?per_page=100';
+  static const String latestReleaseApiUri = '$_releasesApi/latest';
+  static const String releasesUrl = 'https://github.com/$_repository/releases';
+  static const String latestReleaseUrl = '$releasesUrl/latest';
 
   /// Picks the newest stable and pre-release builds newer than
   /// [currentVersion]. Releases without an attached APK are ignored.
@@ -172,7 +175,7 @@ class GitHubReleaseService {
         notes: body is String ? body : '',
         releaseUrl: htmlUrl is String && htmlUrl.isNotEmpty
             ? htmlUrl
-            : '$_releaseTagUrl/$tag',
+            : '$releasesUrl/tag/$tag',
         downloadUrl: asset['browser_download_url'] as String,
         isPrerelease: isPrerelease,
       );
