@@ -44,6 +44,19 @@ class ChangelogSubsection {
 /// automatically surface the entry whose `version` equals `kAppVersion`.
 const List<ChangelogEntry> kChangelogEntries = [
   ChangelogEntry(
+    version: '0.24.9',
+    date: '2026-11-28',
+    sections: [
+      ChangelogSection(
+        title: 'Android installation',
+        bullets: [
+          'Flick (usbdac) installs alongside original Flick. Each installation keeps its own library, settings, and permissions.',
+          'Update checks use the Flick (usbdac) GitHub releases.',
+        ],
+      ),
+    ],
+  ),
+  ChangelogEntry(
     version: '0.23.3-beta.5',
     date: '2026-11-20',
     sections: [

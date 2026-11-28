@@ -20,6 +20,14 @@
 - **The DAC goes back at its original level** — when Flick hands a DAC back to Android (direct USB turned off, another engine, quitting), it first writes back the volume the DAC had before Flick changed it, so other apps do not play at the level Flick last set. Never on an unplugged DAC, between songs, or while Flick still holds the DAC.
 - **Saved DAC levels keep their loudness** — a level saved before this change meant a different attenuation, so it is converted to the same dB and still limited by the low startup default, never replayed as the same percentage.
 
+## 0.24.9 (2026-11-28)
+
+**Flick (usbdac)** now installs alongside original Flick on Android. The app uses the separate package ID `io.github.johnneerdael.flick.usbdac`.
+
+Android gives the new installation its own library, settings, and permissions. Add your music folders and grant access in Flick (usbdac) on first launch. Future update checks use this fork's GitHub releases.
+
+The full APK is for ARM64 Android devices.
+
 ## 0.23.3-beta.5 (2026-11-20)
 
 ### Equalizer
