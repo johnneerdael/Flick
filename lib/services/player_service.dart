@@ -35,8 +35,12 @@ import 'package:flick/services/milestone_service.dart';
 import 'package:flick/services/android_audio_engine.dart';
 import 'package:flick/services/rust_audio_engine.dart';
 import 'package:flick/services/rust_audio_service.dart';
+import 'package:flick/services/drm/drm_playback_channel.dart';
+import 'package:flick/services/drm/drm_playback_controller.dart';
+import 'package:flick/services/drm/drm_playback_resolver.dart';
 import 'package:flick/src/rust/audio/source.dart' show SourceIdentity;
 import 'package:flick/services/app_preferences_service.dart';
+import 'package:flick/services/audio_engine.dart';
 import 'package:flick/services/uac2_preferences_service.dart';
 import 'package:flick/services/color_extraction_service.dart';
 import 'package:flick/services/album_color_mode_preference_service.dart';
@@ -592,6 +596,12 @@ class PlayerService {
 
   just_audio.AudioPlayer? _justAudioPlayer;
   AndroidAudioEngine? _androidEngine;
+
+  /// Server-published DRM descriptors, resolved per song and cached.
+  final DrmPlaybackResolver _drmResolver = DrmPlaybackResolver();
+
+  /// The DRM player behind the current routing wrapper, when one exists.
+  DrmPlaybackController? _drmController;
   // Cached crossfade curve index (0..3) for synchronous reads inside the
   // just_audio engine's config provider; refreshed from prefs on load/change.
   int _crossfadeCurveIndex = 0;
@@ -1720,6 +1730,7 @@ class PlayerService {
 
   bool get _shouldQueueNextTrack =>
       _usingRustBackend &&
+      !(_drmController?.isDrmActive ?? false) &&
       !isBitPerfectModeEnabled &&
       (_isGaplessActive || _isCrossfadeActive);
 
@@ -4895,7 +4906,11 @@ class PlayerService {
 
     // A handoff can already have happened before Repeat One was enabled,
     // even if the crossfade-start event hasn't moved the UI yet.
-    if (nextPlaybackId != null || _isGaplessActive || _isCrossfadeActive) {
+    // DRM tracks are never queued as a native successor, so their completion
+    // must always take the manual path.
+    final drmActive = _drmController?.isDrmActive ?? false;
+    if (!drmActive &&
+        (nextPlaybackId != null || _isGaplessActive || _isCrossfadeActive)) {
       await _handleGaplessTrackEnded(nextPlaybackId: nextPlaybackId);
       return;
     }
@@ -5471,6 +5486,39 @@ class PlayerService {
     );
   }
 
+  /// Wraps an engine so a song whose server publishes a DRM descriptor is
+  /// played natively (Widevine → PCM) instead of through the file/http path.
+  /// Every other song is delegated unchanged.
+  AudioEngine _withDrmRouting(AudioEngine engine, AudioEngineType mode) {
+    final controller = DrmPlaybackController(
+      channel: MethodChannelDrmPlaybackChannel(),
+      resolver: _drmResolver,
+      engineType: mode,
+      // Direct USB is only meaningful in the USB-DAC mode; the other modes keep
+      // Media3's mixer, exactly like a non-bit-perfect local track.
+      allowDirectUsb: mode == AudioEngineType.usbDacExperimental,
+    );
+    _drmController = controller;
+    final routed = DrmRoutingAudioEngine(
+      delegate: engine,
+      drm: controller,
+      resolver: _drmResolver,
+    );
+    routed.onTrackEnded = () => unawaited(_onSongFinished());
+    return routed;
+  }
+
+  /// True when the server would hand this song to the DRM player. Cheap for a
+  /// non-network song and cached per song for network ones.
+  Future<bool> _isDrmSong(Song song) async {
+    if (!song.isNetworkSource) return false;
+    try {
+      return await _drmResolver.resolve(song) != null;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// HTTP-first source resolver for network songs. Returns null for local
   /// songs or protocols without byte-range support (then the engine falls back
   /// to cache-then-play via [_resolveRustPath]).
@@ -6017,7 +6065,7 @@ class PlayerService {
         engineType: to,
         createEngine: () async {
           _rustEngine = _createRustEngine(to);
-          return _rustEngine!;
+          return _withDrmRouting(_rustEngine!, to);
         },
       );
       _usingRustBackend = true;
@@ -6025,7 +6073,7 @@ class PlayerService {
     } else {
       await _playbackManager.ensureEngine(
         engineType: to,
-        createEngine: () async => _createAndroidEngine(),
+        createEngine: () async => _withDrmRouting(_createAndroidEngine(), to),
       );
       _usingRustBackend = false;
     }
@@ -6602,6 +6650,18 @@ class PlayerService {
       'active=$_isCrossfadeActive, '
       'duration=${_rustAudioService.crossfadeDurationNotifier.value}s',
     );
+
+    // A DRM-protected successor is decoded by the platform, not the Rust
+    // engine: queueing its manifest as a file would hand the engine a
+    // container it cannot decode. It is loaded normally at handoff instead.
+    if (await _isDrmSong(nextSong)) {
+      _debugLog('[crossfade] queue skipped: ${nextSong.title} is DRM-protected');
+      return;
+    }
+    if (!stillCurrent()) {
+      _debugLog('[crossfade] queue abandoned: playback moved on while resolving');
+      return;
+    }
 
     // HTTP-first: try a direct ranged stream, fall back to cache-then-play.
     if (nextSong.isNetworkSource) {
@@ -7916,6 +7976,11 @@ class PlayerService {
       await _castingService.delegateSetVolume(_currentVolume);
       await _reconcileSystemVolumeBoost(0.0);
       return;
+    }
+    if (_drmController?.isDrmActive ?? false) {
+      unawaited(
+        _drmController!.setVolume(clampedVolume.clamp(0.0, 1.0)),
+      );
     }
     // The active transport, not the PCM bit-perfect preference, protects both
     // DoP and native DSD. Never update the UI for an ignored/failed request.

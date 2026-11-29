@@ -305,6 +305,14 @@ class WebdavService implements NetworkSourceService {
     return (url: uri.toString(), headers: {'Authorization': _basicAuth(server)});
   }
 
+  /// WebDAV has no per-song DRM metadata; a `.mpd`/`.m3u8` file would still
+  /// need a license endpoint, so a WebDAV song is never treated as DRM.
+  @override
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String remoteId,
+  ) async => null;
+
   // --- Library walk -------------------------------------------------------
 
   @override

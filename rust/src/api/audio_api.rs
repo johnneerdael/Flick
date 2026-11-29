@@ -461,7 +461,7 @@ fn ensure_audio_engine(preferred_sample_rate: Option<u32>) -> Result<(), String>
     ENGINE_MANAGER.ensure_rust_engine(preferred_sample_rate, vec![])
 }
 
-fn ensure_audio_engine_excluded(
+pub(crate) fn ensure_audio_engine_excluded(
     preferred_sample_rate: Option<u32>,
     excluded: Vec<OutputStrategy>,
 ) -> Result<(), String> {

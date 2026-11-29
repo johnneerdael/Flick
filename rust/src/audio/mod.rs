@@ -30,6 +30,7 @@ pub mod dsd_native_jni;
 pub mod dynamics;
 pub mod engine;
 pub mod equalizer;
+pub mod external_pcm;
 pub mod fx;
 pub mod http_source;
 pub mod ir_loader;

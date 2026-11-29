@@ -349,6 +349,14 @@ class JellyfinService implements NetworkSourceService {
     return (url: uri.toString(), headers: const <String, String>{});
   }
 
+  /// Jellyfin has no Widevine metadata on an item; DRM-protected content is
+  /// never guessed from a file extension.
+  @override
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String songId,
+  ) async => null;
+
   // --- Sync ---------------------------------------------------------------
 
   @override

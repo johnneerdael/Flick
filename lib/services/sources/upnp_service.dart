@@ -225,6 +225,13 @@ class UpnpService implements NetworkSourceService {
     return (url: Uri.decodeFull(remoteId), headers: const <String, String>{});
   }
 
+  /// UPnP has no DRM metadata: a DIDL resource is a plain file URL.
+  @override
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String remoteId,
+  ) async => null;
+
   // --- Library walk -------------------------------------------------------
 
   @override

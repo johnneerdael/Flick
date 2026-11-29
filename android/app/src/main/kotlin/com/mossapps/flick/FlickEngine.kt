@@ -119,6 +119,10 @@ object FlickEngine {
             GeneratedPluginRegistrant.registerWith(engine)
             engine.plugins.add(FlickVisualizerPlugin())
             registerPlayerChannel(context.applicationContext, engine)
+            com.mossapps.flick.drm.DrmPlaybackHost.attach(
+                context.applicationContext,
+                engine.dartExecutor.binaryMessenger,
+            )
             directUsb(context).attach(engine)
             CarChannel.attach(engine)
             preparedEngine = WeakReference(engine)

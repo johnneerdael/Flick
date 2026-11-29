@@ -399,6 +399,13 @@ class SmbService implements NetworkSourceService {
     String? extension,
   }) async => null;
 
+  /// No per-song DRM metadata over SMB.
+  @override
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String remoteId,
+  ) async => null;
+
   // --- Library walk -------------------------------------------------------
 
   @override

@@ -433,6 +433,28 @@ class TidalService implements NetworkSourceService {
     return (url: resolved.url, headers: const <String, String>{});
   }
 
+  /// Tidal's `playbackinfopostpaywall` answer is the only place a Tidal track's
+  /// DRM fields exist. It is exposed here for the DRM resolver; encrypted BTS
+  /// or DASH manifests still need a license endpoint this client does not have,
+  /// so [DrmDescriptor.fromJson] returns null and normal playback reports the
+  /// existing "encrypted track" message.
+  @override
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String trackId,
+  ) async {
+    try {
+      return await _apiGet(
+        server,
+        '/tracks/$trackId/playbackinfopostpaywall',
+        query: {'playbackmode': 'STREAM', 'assetpresentation': 'FULL'},
+      );
+    } catch (e) {
+      devLog('Tidal playbackinfo for DRM resolve failed: $e');
+      return null;
+    }
+  }
+
   @override
   Future<String> stream(
     NetworkServerEntity server,

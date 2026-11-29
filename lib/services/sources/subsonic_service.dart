@@ -331,6 +331,23 @@ class SubsonicService implements NetworkSourceService {
     return (url: _endpoint(server, 'stream', {'id': songId}).toString(), headers: const <String, String>{});
   }
 
+  /// One song's metadata, for the DRM extension a protected-content proxy
+  /// adds to the Subsonic song object (see `DrmDescriptor.fromJson`).
+  @override
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String songId,
+  ) async {
+    try {
+      final payload = await _getJson(server, 'getSong', extra: {'id': songId});
+      return (payload['song'] as Map<String, dynamic>?) ??
+          (payload['child'] as Map<String, dynamic>?);
+    } catch (e) {
+      AppLog.instance.add('Subsonic getSong result=failed id=$songId');
+      return null;
+    }
+  }
+
   // --- Library sync -------------------------------------------------------
 
   /// Pull the full server library into the local DB as SongEntitys.

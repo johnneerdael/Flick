@@ -11,6 +11,9 @@ pub mod uac2;
 mod frb_generated;
 
 #[cfg(target_os = "android")]
+mod drm_jni;
+
+#[cfg(target_os = "android")]
 use std::{ffi::c_void, sync::OnceLock};
 
 #[cfg(target_os = "android")]

@@ -223,6 +223,12 @@ dependencies {
     implementation("androidx.media:media:1.7.0")
     implementation("androidx.lifecycle:lifecycle-service:2.7.0")
 
+    // DRM-protected playback (Widevine) with decoded PCM routed to the USB DAC
+    // path. HLS/DASH carry the CENC-protected lossless streams.
+    implementation("androidx.media3:media3-exoplayer:1.8.0")
+    implementation("androidx.media3:media3-exoplayer-hls:1.8.0")
+    implementation("androidx.media3:media3-exoplayer-dash:1.8.0")
+
     // Templated Android Auto media app (docs/ANDROID_AUTO_DESIGN.md). The full
     // flavor only: an alpha library plus allow-all hosts stays out of the Play
     // flavor. androidx.media is deliberately not excluded; the classic browser

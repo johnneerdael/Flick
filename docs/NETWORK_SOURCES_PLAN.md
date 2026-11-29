@@ -87,6 +87,11 @@ DRM and licensing are a different product. Tidal already has its own
 `FEATURE_REQUESTS.md` line; it stays there until someone wants to pay for the
 SDK. Self-hosted = you control the server, you own the files.
 
+DRM-protected audio served *by* one of these sources is handled separately:
+a server that publishes a `drm` object (manifest + license) opts a song into the
+Widevine path. See `docs/DRM_PLAYBACK.md`. Sources without DRM metadata are
+unchanged.
+
 ---
 
 ## B. The one real design fork: how bytes reach the engine

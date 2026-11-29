@@ -1,5 +1,6 @@
 use crate::audio::decoder::DecoderThread;
 use crate::audio::dsd_engine::DsdDecoderThread;
+use crate::audio::external_pcm::ExternalPcmThread;
 use crate::audio::wavpack_thread::WavpackDecoderThread;
 use anyhow::Result;
 
@@ -7,6 +8,9 @@ pub enum DecoderHandle {
     Symphonia(DecoderThread),
     Dsd(DsdDecoderThread),
     WavpackPcm(WavpackDecoderThread),
+    /// PCM pushed from outside the engine (a DRM session decoded by the
+    /// platform), feeding a normal `AudioSource`.
+    ExternalPcm(ExternalPcmThread),
 }
 
 impl DecoderHandle {
@@ -15,6 +19,7 @@ impl DecoderHandle {
             DecoderHandle::Symphonia(d) => d.stop(),
             DecoderHandle::Dsd(d) => d.stop(),
             DecoderHandle::WavpackPcm(d) => d.stop(),
+            DecoderHandle::ExternalPcm(d) => d.stop(),
         }
     }
 
@@ -23,6 +28,7 @@ impl DecoderHandle {
             DecoderHandle::Symphonia(d) => d.is_running(),
             DecoderHandle::Dsd(d) => d.is_running(),
             DecoderHandle::WavpackPcm(d) => d.is_running(),
+            DecoderHandle::ExternalPcm(d) => d.is_running(),
         }
     }
 
@@ -31,6 +37,7 @@ impl DecoderHandle {
             DecoderHandle::Symphonia(d) => d.join().map_err(|e| anyhow::anyhow!("{}", e)),
             DecoderHandle::Dsd(d) => d.join(),
             DecoderHandle::WavpackPcm(d) => d.join(),
+            DecoderHandle::ExternalPcm(d) => d.join(),
         }
     }
 

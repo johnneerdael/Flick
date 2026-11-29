@@ -68,6 +68,14 @@ abstract class NetworkSourceService {
     String? extension,
   }) async => null;
 
+  /// Raw song metadata for [remoteId] when the protocol can fetch one song on
+  /// demand. DRM resolution reads the server's `drm` extension object from it;
+  /// null means the protocol cannot answer (or has no such song).
+  Future<Map<String, dynamic>?> songMetadata(
+    NetworkServerEntity server,
+    String remoteId,
+  ) async => null;
+
   /// Pull the full server library into the local DB as [SongEntity]s,
   /// upserting new/changed rows and deleting stale ones, yielding progress.
   Stream<ScanProgress> syncLibrary(NetworkServerEntity server);
