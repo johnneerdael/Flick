@@ -44,6 +44,27 @@ class ChangelogSubsection {
 /// automatically surface the entry whose `version` equals `kAppVersion`.
 const List<ChangelogEntry> kChangelogEntries = [
   ChangelogEntry(
+    version: '0.25.0',
+    date: '2026-11-29',
+    sections: [
+      ChangelogSection(
+        title: 'DRM-protected playback',
+        bullets: [
+          '**Widevine to the USB DAC** — protected lossless tracks from a server that publishes a DRM descriptor can be decoded and handed to the DAC through the same bit-perfect path as local files.',
+          '**Fail closed** — a session the CDM still marks as requiring a secure decoder keeps playing on the Android mixer. Flick never sends protected PCM to the DAC or claims bit-perfect output it cannot prove.',
+          '**No CDM probe** — the actual playback session is the only authority, and no MediaDrm work runs on the UI thread.',
+          'The server must publish the manifest and license fields on `getSong` (see the DRM playback guide). DRM tracks do not use gapless or crossfade.',
+        ],
+      ),
+      ChangelogSection(
+        title: 'USB DAC',
+        bullets: [
+          'Includes the direct-USB timing, position, buffer and volume work prepared since 0.24.9.',
+        ],
+      ),
+    ],
+  ),
+  ChangelogEntry(
     version: '0.24.9',
     date: '2026-11-28',
     sections: [

@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.25.0 (2026-11-29)
+
+### DRM-protected playback
+- **Widevine clear-PCM routing** — a network source that publishes a `drm` descriptor (manifest + license) can now play protected lossless audio. The decoded PCM joins the same engine output as local files, so it can go straight to the USB DAC in bit-perfect mode.
+- **The playback session decides, not the container** — L3 is requested per playback, and the CDM's actual `requiresSecureDecoder` answer is the authority. A clear session with an exact format uses direct USB; a secure or unknown session keeps playing on the Android mixer and says why. There is no CDM probe and no `MediaDrm` work on the UI thread.
+- **Honest format gate** — a decoder that produces narrower PCM than the source, a rate the DAC cannot carry, or a channel layout that needs remapping goes to the mixer instead of a false bit-perfect claim. Keys, PSSH and license responses never leave the platform CDM or reach logs.
+- **Server contract** — Subsonic/OpenSubsonic `getSong` may include `drm` with `manifest`/`license` (flat aliases and relative URLs accepted). See `docs/DRM_PLAYBACK.md`. DRM tracks skip gapless/crossfade queueing; the queue advances when the track ends.
 
 ### Playback
 - **Now Playing** — fixed an error when opening or reopening the full player with a track already loaded.

@@ -2,8 +2,9 @@ const String kAndroidApplicationId = 'io.github.johnneerdael.flick.usbdac';
 
 /// Current marketing version of the app (matches the `version` field in
 /// `pubspec.yaml`). Bump in lockstep with each release.
-const String kAppVersion = '0.24.9';
-const String kAppBuild = '44';
+const String kAppVersion = '0.25.0';
+const String kAppBuild = '45';
+
 /// Human-friendly version label, e.g. `0.24.9 (build 44)`.
 const String kAppVersionLabel = '$kAppVersion (build $kAppBuild)';
 
