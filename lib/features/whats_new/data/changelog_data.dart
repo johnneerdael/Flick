@@ -44,6 +44,20 @@ class ChangelogSubsection {
 /// automatically surface the entry whose `version` equals `kAppVersion`.
 const List<ChangelogEntry> kChangelogEntries = [
   ChangelogEntry(
+    version: '0.25.1',
+    date: '2026-11-29',
+    sections: [
+      ChangelogSection(
+        title: 'USB DAC driver 0.1.24',
+        bullets: [
+          '**Better rate negotiation** — a rate the DAC says it cannot run is skipped instead of failing the direct path; Flick picks a supported rate and reports it honestly.',
+          '**DSD and DoP robustness** — a failing stage keeps the audio it already accepted, an incomplete final DSD/DoP group drains instead of refusing the track, and DoP is repacked rather than converted when possible.',
+          '**Buffer and feedback fixes** — the write loop follows the stream\'s real room, padded 10.14 feedback reports are detected, and a padded sample no longer holds back the audio in front of it.',
+        ],
+      ),
+    ],
+  ),
+  ChangelogEntry(
     version: '0.25.0',
     date: '2026-11-29',
     sections: [

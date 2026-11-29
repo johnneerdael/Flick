@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.25.1 (2026-11-29)
+
+### USB DAC driver 0.1.24
+- **A rate the DAC's descriptors rule out is skipped, not attempted.** Direct USB negotiation moves to a supported rate instead of ending with an error; the result is reported as converted, not bit-perfect.
+- **DSD and DoP keep every accepted byte.** A failing adapter no longer loses the frames it already took, an incomplete final DSD/DoP group drains with the idle byte instead of refusing the track, and DoP can be repacked bit-exactly onto another carrier instead of being converted to PCM.
+- **Padded PCM no longer blocks audio.** The valid prefix of a chunk is consumed and the padded sample is reported on a later call.
+- **`writableBytes` follows the stream's real room**, so the render loop no longer overshoots the target depth.
+- **Padded 10.14 feedback** from a DAC is detected and locked, and routing rollback gets its own transfer timeout.
+
 ## 0.25.0 (2026-11-29)
 
 ### DRM-protected playback
